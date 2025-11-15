@@ -1,0 +1,51 @@
+SELECT      *
+FROM            stok
+ INNER JOIN  calışanlar
+ ON calışanlar.store_id = stok.store_id
+
+
+
+
+
+
+
+SELECT * 
+FROM müşteriler
+WHERE (first_name LIKE '%Debra');
+
+
+
+
+SELECT        store_id, product_id, quantity
+FROM            stok
+WHERE        (quantity BETWEEN 20 AND 25)
+
+
+///////////////////////////////////////////////////////////
+
+
+SELECT        store_id
+FROM            stok
+WHERE      
+UNION
+SELECT    order_id
+FROM    siparişler
+///////////////////////////////////////////////////////////////
+
+SELECT        store_id, product_id, quantity
+FROM            stok
+WHERE        (quantity >
+                             (SELECT        AVG(quantity) AS Wxpr
+                               FROM            stok AS stok_1))
+///////////////////////////////////////////////////////////////////////
+
+SELECT        product_id, product_name, brand_id, category_id, model_year, list_price
+FROM            urunler
+WHERE        (model_year BETWEEN 2016 AND 2018) AND (LİST_PRİCE < 1000)
+
+///////////////////////////////////////////////////////////////////////////////////
+
+SELECT        product_id, product_name, brand_id, category_id, model_year, list_price
+FROM            urunler
+WHERE        (model_year BETWEEN 2016 AND 2018) AND (LİST_PRİCE < SELECT avg(list_price)
+                                                                                                                    FROM urunler)
